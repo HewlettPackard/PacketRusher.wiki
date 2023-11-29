@@ -1,3 +1,5 @@
-Welcome to the PacketRusher wiki!
+# Welcome to the PacketRusher wiki!
 
-[Installation guide](https://github.com/HewlettPackard/PacketRusher/wiki/Installation)
+## [Installation guide](https://github.com/HewlettPackard/PacketRusher/wiki/Installation)
+## [Configuration guide](https://github.com/HewlettPackard/PacketRusher/wiki/Configuration)
+## Usage guide # Coming soon
