@@ -6,7 +6,7 @@ You must configure in $PACKETRUSHER/config/[config.yml](https://github.com/Hewle
 * controlif: IP and Port for N2 interface for gNodeB. PacketRusher will use IP and Port to communicates with AMF and receive NAS/NGAP packets from AMF via SCTP socket. It's usually your machine's ip. Change depending on your environment.
 * dataif: IP and Port for N3 interface for gNodeB. PacketRusher will use IP and Port to communicates with UPF and receive GTP packets from UPF via UDP socket. It's usually your machine's ip. Change depending on your environment.
 * plmnlist: contains MCC (Mobile Country Code value)/ MNC (Mobile Network Code), TAC (Tracking Area Code) and gnbid information. These information must be consistent with 5G Core, AMF and UE's configuration.
-* slicesupportlist: The list of slices supported by this gNodeB by tracking area. It's usually the slice that you will want to connect in the 5G Core.
+* slicesupportlist: The list of slices supported by this gNodeB by tracking area. It's usually the slice that you will want to connect in the 5G Core. sd field is optional.
 
 ### UE Configuration:
 
@@ -17,7 +17,7 @@ You must configure in $PACKETRUSHER/config/[config.yml](https://github.com/Hewle
 * sqn: Sequence Number. The default value will work in the basics case, e.g, registration of UE. If you want to trigger resynchronization of Sequence Number (SQN) in authentication process with 5GC, try to change this value.
 * dnn: refers information about PDU Session. In this case, specifies the data network for the PDU Session and can be used for SMF/UPF selection.
 * hplmn: the MCC and MNC part of IMSI information for the UE.
-* snssai: refers information about PDU Session. In this case, specifies the slice for the PDU Session and can be used for SMF/UPF selection.
+* snssai: refers information about PDU Session. In this case, specifies the slice for the PDU Session and can be used for SMF/UPF selection. sd field is optional.
 
 ### AMF Configuration:
 
@@ -80,7 +80,7 @@ gnodeb:
     gnbid: "000008"
   slicesupportlist:
     sst: "01"
-    sd: "000001"
+    sd: "000001" # optional, can be removed if not used
 
 ue:
   msin: "0000000120"
@@ -95,7 +95,7 @@ ue:
     mnc: "70"
   snssai:
     sst: 01
-    sd: "000001"
+    sd: "000001" # optional, can be removed if not used
   integrity:
     nia0: false
     nia1: false
