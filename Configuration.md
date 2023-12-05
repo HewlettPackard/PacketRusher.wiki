@@ -39,14 +39,13 @@ In this 5G Core under test, N2 and N3 are the same network:
 |UPF             |N3          |192.168.11.31|
 
 ### gNodeB
-In this setup, PacketRusher
 |                |INTERFACE NAME|NETWORK NAME|IP ADDRESS   |
 |----------------|--------------|------------|-------------|
 |gNodeB          |controlif     |N2          |192.168.11.13|
 |gNodeB          |dataif        |N3          |192.168.11.13|
 
-gNodeB uses the same IP/network to reach both AMF and UPF.   
-The IP specified in controlif should be able to reach AMF's N2 interface, and the IP specified in dataif should be able to specify UPF's N3 data interface.
+In this setup, PacketRusher's gNodeB uses the same IP/network to reach both AMF and UPF.   
+The IP specified in controlif should be able to reach AMF's N2 interface, and the IP specified in dataif should be able to access UPF's N3 data interface.
 
 ### UE
 In this setup, we assume the following SUPI (imsi-999700000000120) was provisioned in the 5G Core:
@@ -55,14 +54,14 @@ In this setup, we assume the following SUPI (imsi-999700000000120) was provision
 |---|---|--|----------|--------------------------------|--------------------------------|----|--------|
 |UE0|999|70|0000000120|00112233445566778899AABBCCDDEEFF|00112233445566778899AABBCCDDEEFF|8000|00000000|
 
-If you are running PacketRusher with `--multi-ue --number-of-ues 5`, then you shall have 10 UEs provisioned with exactly the same provisioning information, but with their MSIN being sequential from 0000000120 to 0000000124:
+If you are running PacketRusher with `--multi-ue --number-of-ues 5`, then you shall have 5 UEs provisioned with exactly the same provisioning information, but with their MSIN being sequential from 0000000120 to 0000000124:
 |Device                |MCC|MNC|MSIN|KEY|OPC|AMF|SQN|
 |---|---|--|----------|--------------------------------|--------------------------------|----|--------|
 |UE0|999|70|0000000120|00112233445566778899AABBCCDDEEFF|00112233445566778899AABBCCDDEEFF|8000|00000000|
-|UE0|999|70|0000000121|00112233445566778899AABBCCDDEEFF|00112233445566778899AABBCCDDEEFF|8000|00000000|
-|UE0|999|70|0000000122|00112233445566778899AABBCCDDEEFF|00112233445566778899AABBCCDDEEFF|8000|00000000|
-|UE0|999|70|0000000123|00112233445566778899AABBCCDDEEFF|00112233445566778899AABBCCDDEEFF|8000|00000000|
-|UE0|999|70|0000000124|00112233445566778899AABBCCDDEEFF|00112233445566778899AABBCCDDEEFF|8000|00000000|
+|UE1|999|70|0000000121|00112233445566778899AABBCCDDEEFF|00112233445566778899AABBCCDDEEFF|8000|00000000|
+|UE2|999|70|0000000122|00112233445566778899AABBCCDDEEFF|00112233445566778899AABBCCDDEEFF|8000|00000000|
+|UE3|999|70|0000000123|00112233445566778899AABBCCDDEEFF|00112233445566778899AABBCCDDEEFF|8000|00000000|
+|UE4|999|70|0000000124|00112233445566778899AABBCCDDEEFF|00112233445566778899AABBCCDDEEFF|8000|00000000|
 
 ### YAML Example
 ```yaml
