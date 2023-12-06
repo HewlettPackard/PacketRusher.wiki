@@ -1,6 +1,8 @@
 ## Installation 
+This is the full installation guide, you may refer to the [README](https://github.com/HewlettPackard/PacketRusher/blob/main/README.md) for a quick start guide.
+
 ### Requirements
-- Ubuntu 20.04 or RHEL 
+- Ubuntu 20.04 (recommended) or RHEL 8
   - /!\ gtp5g kernel module does not work on Ubuntu 22.04 / RHEL 9, work is under way to fix that.
 - Windows is not supported (Windows does not support SCTP)
 - Go 1.21.0 or more recent
@@ -11,20 +13,33 @@ PacketRusher is not yet supported on Docker.
 
 ### Install dependencies
 - You need to install your Linux Kernel's headers so we can later build the gtp5g kernel
-- You also need to install golang toolchain from Go's official website, as the golang toolchain in Ubuntu 20.04 / RHEL 8 is too old for usage with PacketRusher
 
-You can do both the following commands:
+You can do so with the following command:
 ```bash
-$ sudo apt install build-essentials linux-headers-generic make git wget tar linux-modules-extra-$(uname -r)
+$ sudo apt install build-essential linux-headers-generic make git wget tar linux-modules-extra-$(uname -r)
+```
+## Install Go
+- You also need to install golang toolchain from Go's official website, as the golang toolchain in Ubuntu 20.04 / RHEL 8 is too old for usage with PacketRusher
+```bash
 # Warning this command will remove your existing local Go installation if you have one
 $ wget https://go.dev/dl/go1.21.3.linux-amd64.tar.gz && sudo rm -rf /usr/local/go && sudo tar -C /usr/local -xzf go1.21.3.linux-amd64.tar.gz
+```
+
+### Add go binary to the executable PATH variable
+You can do this by adding the following line to your `$HOME/.profile` or `/etc/profile` (for a system-wide installation):
+```bash
+export PATH=$PATH:/usr/local/go/bin
+```
+Note - Changes made to a profile file may not apply until the next time you log into your computer. To apply PATH changes immediately without logging out or rebooting, run the following command:
+```bash
+$ source $HOME/.profile
 ```
 
 ### Download PacketRusher source code
 You now need to clone the PacketRusher repository, and to export the directory where PacketRusher was cloned as an environment variable.
 ```bash
 $ git clone https://github.com/HewlettPackard/PacketRusher # or download the ZIP from https://github.com/HewlettPackard/PacketRusher/archive/refs/heads/master.zip and upload it to your Linux server
-$ cd PacketRusher && export PACKETRUSHER=$PWD
+$ cd PacketRusher && echo "export PACKETRUSHER=$PWD" >> $HOME/.profile && source $HOME/.profile
 ```
 
 ### Build free5gc's gtp5g kernel module
