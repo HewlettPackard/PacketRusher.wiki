@@ -2,8 +2,9 @@
 This is the full installation guide, you may refer to the [README](https://github.com/HewlettPackard/PacketRusher/blob/main/README.md) for a quick start guide.
 
 ### Requirements
-- Ubuntu 20.04 (recommended) - Ubuntu 22.04
-  - /!\ gtp5g kernel module does not work on Ubuntu 22.04 HWE kernel (or any distro with kernel later than 5.15.X)
+- Ubuntu 20.04-23.04, Debian 12 Bookworm
+  - All Linux distibutions with kernel >= 5.4 should work, but untested.
+  - There might be issues with frankenstein kernel from RHEL/CentOS/Rocky, feel free to open a bug if you encounter one!
 - Windows is not supported (Windows does not support SCTP)
 - Go 1.21.0 or more recent
 - Root privilege
