@@ -48,7 +48,7 @@ $ cd PacketRusher && echo "export PACKETRUSHER=$PWD" >> $HOME/.profile && source
 - Make sure you have installed the dependencies mentioned earlier, and have Secure boot disabled if you are unable to install the custom Kernel module.
 ```bash
 $ cd $PACKETRUSHER/lib/gtp5g
-$ make clean && make && sudo make install
+$ make clean && make -j && sudo make install
 ```
 
 ### Build PacketRusher CLI
