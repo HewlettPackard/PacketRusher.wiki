@@ -2,28 +2,27 @@
 This is the full installation guide, you may refer to the [README](https://github.com/HewlettPackard/PacketRusher/blob/main/README.md) for a quick start guide.
 
 ### Requirements
-- Ubuntu 20.04-23.04, Debian 12 Bookworm
+- Ubuntu 20.04-24.04
   - All Linux distibutions with kernel >= 5.4 should work, but untested.
   - There might be issues with frankenstein kernel from RHEL/CentOS/Rocky, feel free to open a bug if you encounter one!
 - Windows is not supported (Windows does not support SCTP)
-- Go 1.21.0 or more recent
+- Go 1.23.0 or more recent
 - Root privilege
 - Secure boot disabled (for custom kernel module)
 
 PacketRusher is not yet supported on Docker.
 
 ### Install dependencies
-- You need to install your Linux Kernel's headers so we can later build the gtp5g kernel
-
-You can do so with the following command:
+- You need to install your Linux Kernel's headers so we can later build the gtp5g kernel   
+  You can do so with the following command:
 ```bash
 $ sudo apt install build-essential linux-headers-generic make git wget tar linux-modules-extra-$(uname -r)
 ```
 ## Install Go
-- You also need to install golang toolchain from Go's official website, as the golang toolchain in Ubuntu 20.04 / RHEL 8 is too old for usage with PacketRusher
+You may also need to install golang toolchain from Go's official website, as the golang toolchain is probably too old in package repositories of your linux distribution:
 ```bash
 # Warning this command will remove your existing local Go installation if you have one
-$ wget https://go.dev/dl/go1.21.3.linux-amd64.tar.gz && sudo rm -rf /usr/local/go && sudo tar -C /usr/local -xzf go1.21.3.linux-amd64.tar.gz
+$ wget https://go.dev/dl/go1.24.1.linux-amd64.tar.gz && sudo rm -rf /usr/local/go && sudo tar -C /usr/local -xzf go1.24.1.linux-amd64.tar.gz
 ```
 
 ### Add go binary to the executable PATH variable
