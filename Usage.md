@@ -41,9 +41,8 @@ The global `--tunnel-backend` flag selects what carries the user plane:
 | `userspace` | Nothing: PacketRusher forwards the packets itself, one TUN device per UE |
 | `auto` (default) | The first of these available on the host |
 
-Only `auto` falls back: a backend requested by name that is not available is an error. `ebpf` is the fastest,
-with or without `--dedicatedGnb`; with `gtp5g` and `userspace`, the UEs of a gNB share one device or one socket, so
-use `--dedicatedGnb` when several UEs send traffic at once (figures in the
+Only `auto` falls back: a backend requested by name that is not available is an error. `ebpf` and `gtp5g` are the fastest and scale with the number of UEs; with `userspace`, the UEs of a gNB share one
+socket, so use `--dedicatedGnb` when several UEs send traffic at once (figures in the
 [README](https://github.com/HewlettPackard/PacketRusher#gtp-u-tunnel-backends)). The tunnel MTU is the
 N3 interface MTU minus the 44 bytes of GTP-U overhead, unless `ue.tunnelmtu` sets it.
 
