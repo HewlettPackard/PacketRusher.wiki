@@ -11,7 +11,7 @@ To facilitate test scenario creation, we embedded 5G procedures within the tool 
 WARNING: This is an highly unstable feature, but if you want to try it, you may:
 - Check out the [sample scenario](https://github.com/HewlettPackard/PacketRusher/blob/main/scenarios/sample/sample.go)
 - Built it with TinyGo as mentioned [here](https://github.com/HewlettPackard/PacketRusher/tree/main/scenarios)
-- And run the custom scenario compiled to .wasm using `./app custom-scenario --scenario sample.go.wasm`
+- And run the custom scenario compiled to .wasm using `./packetrusher custom-scenario --scenario scenarios/sample.go.wasm`
 
 ## Want to contribute to this feature?
 Interested in contributing to this feature?

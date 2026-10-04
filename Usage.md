@@ -28,7 +28,7 @@ beforehand). `--numPduSessions` sets the PDU sessions per UE, 0 to only register
 
 ## User-plane tunnels
 
-`--tunnel` gives each UE a network interface carrying its PDU session. Send traffic by binding to the UE's
+`multi-ue --tunnel` gives each UE a network interface carrying its PDU session; `ue` does so by default (`--disableTunnel` to turn it off). Send traffic by binding to the UE's
 address, e.g. `iperf3 -B <UE address> -c <server>`, or with `--dedicatedGnb --tunnel-vrf` (the default) from the
 UE's VRF: `sudo ip vrf exec vrf<MSIN> iperf3 -c <server>`.
 
@@ -43,7 +43,7 @@ The global `--tunnel-backend` flag selects what carries the user plane:
 
 Only `auto` falls back: a backend requested by name that is not available is an error. `ebpf` and `gtp5g` are the fastest and scale with the number of UEs; with `userspace`, the UEs of a gNB share one
 socket, so use `--dedicatedGnb` when several UEs send traffic at once (figures in the
-[README](https://github.com/HewlettPackard/PacketRusher#gtp-u-tunnel-backends)). The tunnel MTU is the
+[README](https://github.com/HewlettPackard/PacketRusher#gtp-u-tunnel-backends), which `test/real-core/throughput.sh` measures on your own setup). The tunnel MTU is the
 N3 interface MTU minus the 44 bytes of GTP-U overhead, unless `ue.tunnelmtu` sets it.
 
 ## IPv6 and dual-stack PDU sessions
