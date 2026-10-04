@@ -6,6 +6,7 @@ You must configure in $PACKETRUSHER/config/[config.yml](https://github.com/Hewle
 * controlif: IP and Port for N2 interface for gNodeB. PacketRusher will use IP and Port to communicates with AMF and receive NAS/NGAP packets from AMF via SCTP socket. It's usually your machine's ip. Change depending on your environment.
 * dataif: IP and Port for N3 interface for gNodeB. PacketRusher will use IP and Port to communicates with UPF and receive GTP packets from UPF via UDP socket. It's usually your machine's ip. Change depending on your environment.
 * plmnlist: contains MCC (Mobile Country Code value)/ MNC (Mobile Network Code), TAC (Tracking Area Code) and gnbid information. These information must be consistent with 5G Core, AMF and UE's configuration.
+* gnbidlength, cellid (optional, under plmnlist): the width of the gNB ID in bits (22 to 32, default 24), and the cell suffix filling the remaining bits of the 36-bit NR cell identity (default 0).
 * slicesupportlist: The list of slices supported by this gNodeB by tracking area. It's usually the slice that you will want to connect in the 5G Core. sd field is optional.
 
 ### UE Configuration:
@@ -17,6 +18,8 @@ You must configure in $PACKETRUSHER/config/[config.yml](https://github.com/Hewle
 * sqn: Sequence Number. The default value will work in the basics case, e.g, registration of UE. If you want to trigger resynchronization of Sequence Number (SQN) in authentication process with 5GC, try to change this value.
 * dnn: refers information about PDU Session. In this case, specifies the data network for the PDU Session and can be used for SMF/UPF selection.
 * hplmn: the MCC and MNC part of IMSI information for the UE.
+* pdusessiontype (optional): `IPv4` (default), `IPv6` or `IPv4v6`. See the [Usage guide](https://github.com/HewlettPackard/PacketRusher/wiki/Usage#ipv6-and-dual-stack-pdu-sessions).
+* tunnelmtu (optional): MTU of the UE's tunnel interface; 0 (default) derives it from the N3 interface MTU.
 * snssai: refers information about PDU Session. In this case, specifies the slice for the PDU Session and can be used for SMF/UPF selection. sd field is optional.
 
 ### AMF Configuration:
