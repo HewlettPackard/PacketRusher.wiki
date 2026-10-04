@@ -4,17 +4,17 @@ This is the full installation guide, you may refer to the [README](https://githu
 ### Requirements
 - Ubuntu 20.04-24.04
   - All Linux distibutions with kernel >= 5.4 should work, but untested.
+  - Linux 6.6 or more recent for the eBPF user plane: older kernels use gtp5g or the userspace backend.
   - There might be issues with frankenstein kernel from RHEL/CentOS/Rocky, feel free to open a bug if you encounter one!
 - Windows is not supported (Windows does not support SCTP)
-- Go 1.23.0 or more recent
+- Go 1.26.2 or more recent
 - Root privilege
-- Secure boot disabled (for custom kernel module)
+- Secure boot disabled, only to install the optional gtp5g kernel module
 
-PacketRusher is not yet supported on Docker.
+A container workflow is described in [docker/README.md](https://github.com/HewlettPackard/PacketRusher/blob/main/docker/README.md).
 
 ### Install dependencies
-- You need to install your Linux Kernel's headers so we can later build the gtp5g kernel   
-  You can do so with the following command:
+- The Linux kernel's headers are only needed to build the optional gtp5g kernel module:
 ```bash
 $ sudo apt install build-essential linux-headers-generic make git wget tar linux-modules-extra-$(uname -r)
 ```
@@ -22,7 +22,7 @@ $ sudo apt install build-essential linux-headers-generic make git wget tar linux
 You may also need to install golang toolchain from Go's official website, as the golang toolchain is probably too old in package repositories of your linux distribution:
 ```bash
 # Warning this command will remove your existing local Go installation if you have one
-$ wget https://go.dev/dl/go1.24.1.linux-amd64.tar.gz && sudo rm -rf /usr/local/go && sudo tar -C /usr/local -xzf go1.24.1.linux-amd64.tar.gz
+$ wget https://go.dev/dl/go1.26.2.linux-amd64.tar.gz && sudo rm -rf /usr/local/go && sudo tar -C /usr/local -xzf go1.26.2.linux-amd64.tar.gz
 ```
 
 ### Add go binary to the executable PATH variable
@@ -42,9 +42,9 @@ $ git clone https://github.com/HewlettPackard/PacketRusher # or download the ZIP
 $ cd PacketRusher && echo "export PACKETRUSHER=$PWD" >> $HOME/.profile && source $HOME/.profile
 ```
 
-### Build free5gc's gtp5g kernel module
-- You must build and install free5gc's gtp5g kernel module, it is currently used for the the GTP-U / user plane stack of PacketRusher.
-- Make sure you have installed the dependencies mentioned earlier, and have Secure boot disabled if you are unable to install the custom Kernel module.
+### Build free5gc's gtp5g kernel module (optional)
+- User-plane tunnels work without it: PacketRusher carries them with eBPF programs, or in userspace. See [Usage](https://github.com/HewlettPackard/PacketRusher/wiki/Usage#user-plane-tunnels).
+- To use the gtp5g backend, install the dependencies mentioned earlier, and have Secure boot disabled if you are unable to install the custom Kernel module.
 ```bash
 $ cd $PACKETRUSHER/lib/gtp5g
 $ make clean && make -j && sudo make install
@@ -55,7 +55,7 @@ We can now build PacketRusher!
 ```bash
 $ cd $PACKETRUSHER
 $ go mod download
-$ go build cmd/packetrusher.go
+$ go build -o packetrusher ./cmd
 $ ./packetrusher --help
 ```
 
