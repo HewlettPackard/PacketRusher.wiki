@@ -36,7 +36,7 @@ The global `--tunnel-backend` flag selects what carries the user plane:
 
 | Backend | Needs |
 |---|---|
-| `ebpf` | Linux 6.6, root, an N3 interface other than loopback |
+| `ebpf` | Linux 6.6, root |
 | `gtp5g` | The [gtp5g](https://github.com/free5gc/gtp5g) kernel module |
 | `userspace` | Nothing: PacketRusher forwards the packets itself, one TUN device per UE |
 | `auto` (default) | The first of these available on the host |
